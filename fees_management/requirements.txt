@@ -1,0 +1,57 @@
+# ------------------------------
+# Core Django & REST Framework
+# ------------------------------
+Django==5.0.4
+djangorestframework==3.15.1
+drf-yasg==1.21.7
+django-cors-headers==4.3.1
+
+# ------------------------------
+# WebSockets / Real-time
+# ------------------------------
+channels==4.1.0
+channels-redis==4.2.0
+asgiref==3.8.1
+djangorestframework-simplejwt
+
+
+# ------------------------------
+# Celery & Background Tasks
+# ------------------------------
+celery==5.3.6
+redis==5.0.3
+
+# ------------------------------
+# MySQL Database
+# ------------------------------
+mysqlclient==2.2.4
+
+# ------------------------------
+# Environment Management
+# ------------------------------
+python-dotenv==1.0.1
+
+# ------------------------------
+# Email & Validation
+# ------------------------------
+django-smtp-ssl==1.0
+validate-email-address==1.0
+
+# ------------------------------
+# Razorpay Integration
+# ------------------------------
+razorpay==1.4.2
+
+# ------------------------------
+# Utilities
+# ------------------------------
+Pillow==10.2.0
+requests==2.32.3
+# ------------------------------
+# WebSockets / Real-time
+# ------------------------------
+channels==4.1.0
+channels-redis==4.2.0
+asgiref==3.8.1
+daphne==4.1.2
+

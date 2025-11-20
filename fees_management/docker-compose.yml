@@ -1,0 +1,87 @@
+version: "3.9"
+
+services:
+  # =========================================================
+  # Django Web Application
+  # =========================================================
+  web:
+    build: .
+    container_name: django_app
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      - db
+      - redis
+    restart: always
+
+  # =========================================================
+  # MySQL Database
+  # =========================================================
+  db:
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: always
+    env_file:
+      - .env
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  # =========================================================
+  # Redis - Broker for Celery
+  # =========================================================
+  redis:
+    image: redis:7
+    container_name: redis_broker
+    restart: always
+    ports:
+      - "6379:6379"
+
+  # =========================================================
+  # Celery Worker
+  # =========================================================
+  celery_worker:
+    build: .
+    container_name: celery_worker
+    command: celery -A api worker -l info
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    depends_on:
+      - db
+      - redis
+    restart: always
+
+  # =========================================================
+  # Celery Beat (Periodic Tasks)
+  # =========================================================
+  celery_beat:
+    build: .
+    container_name: celery_beat
+    command: celery -A api beat -l info
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    depends_on:
+      - db
+      - redis
+    restart: always
+
+# =========================================================
+# Volumes for Persistent Storage
+# =========================================================
+volumes:
+  mysql_data:
